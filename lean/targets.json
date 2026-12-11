@@ -24,6 +24,30 @@
           "value": "本题询问两个因子的自助渗流数中的较小者是否总能作为其直积的自助渗流数的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The target allows singleton factors, isolated vertices and thresholds exceeding degrees. Full initial infection is captured at round zero.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asserts the inclusive lower-bound direction asked by the source, with the minimum over the two factor numbers on the left.",
+          "correspondence": "Finite index types cover finite vertex sets up to relabeling. The monotone sequence on a finite set reaches the full set at a finite round exactly when the union is full.",
+          "definitions": "The process and the least percolating-set size are defined on pages one and three. Direct product adjacency is defined in Section One on page two.",
+          "hypotheses": "Both factors are finite nonempty simple graphs. A common integer threshold of at least two is also used in evaluating their product.",
+          "reviewer": "site-review-_da89CfYz2nTvpAkeCf-23eptxVPcPSc6ArA4Qbf1dc",
+          "scope": "The target represents the independent Problem Four and includes bipartite and disconnected factors and graphs with low degree.",
+          "source_statement": "Section Six, Problem Four on page nineteen asks if the smaller of the two factor percolation numbers is at most the number of their direct product."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and defines the update, percolation, least size and direct product locally.",
+        "domains": "Two positive vertex counts index all pairs of finite simple graphs. A natural-number threshold of at least two covers the admissible integer thresholds.",
+        "evidence": {
+          "audit_sha256": "2a7c8ccce935fe8df811f70b324c5ce85f073f833868b0566c5e99703845a621",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b08ccd814e92f22f97ab4c1e758b81c41a3f2a4cac3ca1902e1424cb8351287a"
+        },
+        "nonvacuity": "Each quantified vertex set is nonempty, including the product. The full vertex set always percolates, so the minimum has an eligible cardinality.",
+        "preparer": "site-publication-492aa09e8f2fb1fb17e5c5148936978e7bec19b2",
+        "reviewer": "site-review-_da89CfYz2nTvpAkeCf-23eptxVPcPSc6ArA4Qbf1dc",
+        "source_sha256": "22617f5a323202db8500d6dca3143eefb200a5baced245056e5f35f54c42dc1b",
+        "target_digest": "89a1a2d1342dfa258123762b0a30f5a13b3ab5da1bb2e7ba261595d71a3a8e35"
+      },
       "source": {
         "authors": [
           "Boštjan Brešar",
@@ -36,7 +60,7 @@
         "revision": "492aa09e8f2fb1fb17e5c5148936978e7bec19b2",
         "sha256": "22617f5a323202db8500d6dca3143eefb200a5baced245056e5f35f54c42dc1b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "89a1a2d1342dfa258123762b0a30f5a13b3ab5da1bb2e7ba261595d71a3a8e35"
     }
   }

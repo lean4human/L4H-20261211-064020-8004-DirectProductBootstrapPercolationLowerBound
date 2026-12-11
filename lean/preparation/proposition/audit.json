@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Isolated vertices must be seeded. Likewise, a vertex whose degree is below the threshold can never first become infected in a later round.",
+      "clause": "infection-round",
+      "conclusion": "The union retains every previously infected vertex and adds every newly eligible vertex simultaneously, as in the recurrence on page three.",
+      "definitions": "Filtering the current set by adjacency selects exactly the infected neighbors of a vertex. Its cardinality counts each such neighbor once.",
+      "dependencies": "Mathlib finite-set filtering, cardinality and union express the round through adjacency in the input simple graph.",
+      "hypotheses": "The common threshold is at least two. The filter keeps precisely the vertices whose infected-neighbor count meets or exceeds it.",
+      "nonvacuity": "Starting from the full vertex set leaves it unchanged. The same rule defines updates even for sets that do not spread.",
+      "quantifiers": "The round rule is uniform for each input graph and each current infected set, and tests every vertex against the same previous set.",
+      "scope_and_credit": "The round rule follows the original authors’ introduction on page one and the synchronous recurrence in Section Two on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Round zero accommodates seeding every vertex. At a positive threshold the empty set never grows or covers a nonempty graph.",
+      "clause": "percolation-number",
+      "conclusion": "The infimum of eligible natural cardinalities is the minimum size required by the source definition of the percolation number.",
+      "definitions": "A seed set contributes its cardinality exactly when it is nonempty and a finite iterate of the update reaches the whole vertex set.",
+      "dependencies": "The iterate applies the synchronous update. The infimum is taken in the ordered natural numbers as provided by Mathlib.",
+      "hypotheses": "Monotonicity and finite vertex sets make the union criterion equivalent to full infection at the maximum of the vertex infection times.",
+      "nonvacuity": "The full vertex set is a nonempty witness with zero iterations. Eligible cardinalities therefore exist in every quantified case.",
+      "quantifiers": "The minimum ranges over all eligible finite sets of initial vertices for the given graph and threshold. The successful round is existential.",
+      "scope_and_credit": "The nonempty initial set is specified on page one. Page three defines propagation by union and takes the least cardinality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton factor with no edges gives an edgeless product. Products of bipartite or disconnected factors remain in scope.",
+      "clause": "direct-product",
+      "conclusion": "The resulting simple graph is exactly the direct product defined in the paper and used for the right-hand percolation number.",
+      "definitions": "The carrier consists of ordered pairs and adjacency requires both first-coordinate adjacency and second-coordinate adjacency.",
+      "dependencies": "The construction uses Mathlib simple graphs and ordered pairs, with adjacency given directly by the two factor relations.",
+      "hypotheses": "Each edge is evaluated in its own factor. Symmetry and looplessness of the factors give symmetry and looplessness of their product.",
+      "nonvacuity": "Each factor vertex set contains a vertex, so the product has a vertex as well and its full set is an admissible seed set.",
+      "quantifiers": "The product is defined for every pair of permitted factors, with two arbitrary ordered-pair vertices in its adjacency rule.",
+      "scope_and_credit": "The adjacency definition comes from Section One on page two. This product is the graph used in the original Problem Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes order one, threshold two, disconnected factors and thresholds exceeding the maximum graph degree.",
+      "clause": "universal-domain",
+      "conclusion": "The inequality is asserted for every such pair and threshold, and graph relabeling preserves all three infection numbers.",
+      "definitions": "A finite graph on any nonempty vertex set can be transported by a bijection to the finite index type for its number of vertices.",
+      "dependencies": "Mathlib supplies finite index types and simple graphs. The count of infected neighbors is invariant under relabeling.",
+      "hypotheses": "Positive orders enforce finite nonempty graphs. The natural thresholds of at least two give exactly the admissible integers.",
+      "nonvacuity": "There are simple graphs of every positive order and there are thresholds at least two. Full initial sets percolate in every case.",
+      "quantifiers": "The statement universally quantifies two positive graph orders, one natural-number threshold, and both simple graphs of those orders.",
+      "scope_and_credit": "Problem Four poses a universal question without additional restrictions on the factor graphs, using the threshold defined earlier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graphs of minimum degree zero are allowed. All vertices of degree below the threshold must be present in a percolating seed set.",
+      "clause": "common-threshold",
+      "conclusion": "Each factor number and the number for the product are evaluated at the common threshold before comparing the minimum with the product.",
+      "definitions": "The number for each graph uses the same infection rule: a vertex needs at least the specified number of previously infected neighbors.",
+      "dependencies": "The threshold is a shared natural variable. The simple graph type carries no connectivity, bipartiteness or minimum-degree conditions.",
+      "hypotheses": "The surrounding guards impose positive orders and a threshold of at least two. The graph binders impose only the simple graph structure.",
+      "nonvacuity": "The full vertex set percolates in each of the three graphs at any admissible threshold, including thresholds exceeding all degrees.",
+      "quantifiers": "All graphs at the given orders remain within the quantifier. The same quantified threshold is passed to each percolation number.",
+      "scope_and_credit": "The connectedness requirement belongs to the separate multiplicative upper bound in Problem Three. The authors pose Problem Four as a general lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The non-strict inequality allows equality. It also applies to products with multiple components, including products of two bipartite factors.",
+      "clause": "lower-bound",
+      "conclusion": "The smaller factor number is on the left of the inclusive inequality and the product number is on the right, as in Problem Four.",
+      "definitions": "The arguments to the minimum are the two factor percolation numbers. The right-hand number is that of their direct product.",
+      "dependencies": "The comparison uses the local direct product, the same local percolation-number definition three times, and the usual natural ordering.",
+      "hypotheses": "All three evaluations use the same threshold, and the numbered question imposes no additional graph degree or connectedness hypothesis.",
+      "nonvacuity": "Each of the three eligible cardinality sets has the full vertex set as a witness, so both sides compare defined natural minima.",
+      "quantifiers": "The inequality is under the universal graph and threshold binders. An affirmative answer must hold for every admissible pair and threshold.",
+      "scope_and_credit": "Brešar, Hedžet and Herrman pose this lower bound on page nineteen. The separately numbered Problem Five asks for an exact cycle and path product value.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b08ccd814e92f22f97ab4c1e758b81c41a3f2a4cac3ca1902e1424cb8351287a",
+  "repository": "lean4human/L4H-20261211-064020-8004-DirectProductBootstrapPercolationLowerBound",
+  "reviewer_operation": "site-review-_da89CfYz2nTvpAkeCf-23eptxVPcPSc6ArA4Qbf1dc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full numbered Problem Four on page nineteen and its introductory sentence were checked alongside the definitions on pages one through three. The frozen manuscript states the common threshold, the graph domain, both factor edge conditions, the simultaneous update and the least successful seed size. The frozen Lean proposition preserves these terms and the direction of the bound. Neighboring Problems Three and Five have distinct mathematical conclusions.",
+  "source_digest": "22617f5a323202db8500d6dca3143eefb200a5baced245056e5f35f54c42dc1b",
+  "target_id": "proposition"
+}

@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In each round, infected vertices stay infected and every vertex with at least $r$ infected neighbors becomes infected.",
+      "id": "infection-round",
+      "lean_fragment": "let step : Finset V → Finset V := fun infected =>\n      infected ∪ Finset.univ.filter\n        (fun v => r ≤ (infected.filter (fun w => G.Adj v w)).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $X$, let $m(X,r)$ be the minimum size of a nonempty set of initially infected vertices that eventually infects all of $X$.",
+      "id": "percolation-number",
+      "lean_fragment": "sInf {k : ℕ | ∃ seeds : Finset V, seeds.Nonempty ∧ seeds.card = k ∧\n      ∃ t : ℕ, (step^[t]) seeds = Finset.univ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The direct product $G\\times H$ has vertex set $V(G)\\times V(H)$. Two vertices $(g,h)$ and $(g',h')$ are adjacent exactly when $gg'\\in E(G)$ and $hh'\\in E(H)$.",
+      "id": "direct-product",
+      "lean_fragment": "let directProduct : SimpleGraph (Fin n × Fin m) :=\n        { Adj := fun x y => G.Adj x.1 y.1 ∧ H.Adj x.2 y.2\n          symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n          loopless := ⟨fun _ h => G.irrefl h.1⟩ }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of finite nonempty simple graphs $G,H$ and every integer $r\\ge 2$, is it true that",
+      "id": "universal-domain",
+      "lean_fragment": "exact (∀ (n m r : ℕ), 0 < n → 0 < m → 2 ≤ r →\n    ∀ (G : SimpleGraph (Fin n)) (H : SimpleGraph (Fin m)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both graphs may be disconnected and may have any minimum degree. The same integer threshold $r\\ge 2$ is used for both factors and their product.",
+      "id": "common-threshold",
+      "lean_fragment": "∀ (G : SimpleGraph (Fin n)) (H : SimpleGraph (Fin m)),\n      let directProduct : SimpleGraph (Fin n × Fin m) :=\n        { Adj := fun x y => G.Adj x.1 y.1 ∧ H.Adj x.2 y.2\n          symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n          loopless := ⟨fun _ h => G.irrefl h.1⟩ }\n      min (percolationNumber G r) (percolationNumber H r) ≤\n        percolationNumber directProduct r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\min\\{m(G,r),m(H,r)\\}\\le m(G\\times H,r)?\n$$",
+      "id": "lower-bound",
+      "lean_fragment": "min (percolationNumber G r) (percolationNumber H r) ≤\n        percolationNumber directProduct r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-492aa09e8f2fb1fb17e5c5148936978e7bec19b2",
+  "reading": {
+    "en": {
+      "contribution": "This target makes the full domain, the simultaneous infection rule, and the minimum over successful nonempty initial sets explicit for a formal proof or disproof.",
+      "credit": "Boštjan Brešar, Jaka Hedžet, and Rebekah Herrman posed this question in Section Six, Problem Four, on page nineteen of their March 2024 preprint.",
+      "motivation": "The authors ask whether the smaller of the two factor percolation numbers always bounds the percolation number of their direct product from below at the same infection threshold.",
+      "statement": "For a graph $X$, let $m(X,r)$ be the minimum size of a nonempty set of initially infected vertices that eventually infects all of $X$. In each round, infected vertices stay infected and every vertex with at least $r$ infected neighbors becomes infected.\n\nThe direct product $G\\times H$ has vertex set $V(G)\\times V(H)$. Two vertices $(g,h)$ and $(g',h')$ are adjacent exactly when $gg'\\in E(G)$ and $hh'\\in E(H)$.\n\nFor every pair of finite nonempty simple graphs $G,H$ and every integer $r\\ge 2$, is it true that\n$$\n\\min\\{m(G,r),m(H,r)\\}\\le m(G\\times H,r)?\n$$",
+      "title": "A lower bound for bootstrap percolation in direct products of graphs"
+    },
+    "zh": {
+      "contribution": "该形式化明确量化有限非空简单图，写出同步感染规则和非空初始渗流集的最小基数，并固定原题可供证明或否证的不等式。",
+      "credit": "Boštjan Brešar、Jaka Hedžet 与 Rebekah Herrman 在二〇二四年三月的预印本第十九页第六节第四题提出此问。",
+      "motivation": "作者询问，在两个因子与直积共用同一感染阈值时，两个因子的自助渗流数中较小的一个是否总能给出直积渗流数的下界。",
+      "statement": "对图 $X$，记 $m(X,r)$ 为最终能感染全图的非空初始感染顶点集的最小基数。每一轮中，已感染顶点保持感染状态，且每个至少有 $r$ 个已感染邻居的顶点都会被感染。\n\n直积 $G\\times H$ 的顶点集为 $V(G)\\times V(H)$。两个顶点 $(g,h)$ 和 $(g',h')$ 相邻，当且仅当 $gg'\\in E(G)$ 且 $hh'\\in E(H)$。\n\n对任意有限非空简单图 $G,H$ 和任意满足 $r\\ge 2$ 的整数 $r$，是否总有\n$$\n\\min\\{m(G,r),m(H,r)\\}\\le m(G\\times H,r)\\,?\n$$",
+      "title": "图的直积的自助渗流数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-064020-8004-DirectProductBootstrapPercolationLowerBound",
+  "review_scope": {
+    "boundary_cases": "The target allows singleton factors, isolated vertices and thresholds exceeding degrees. Full initial infection is captured at round zero.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asserts the inclusive lower-bound direction asked by the source, with the minimum over the two factor numbers on the left.",
+      "correspondence": "Finite index types cover finite vertex sets up to relabeling. The monotone sequence on a finite set reaches the full set at a finite round exactly when the union is full.",
+      "definitions": "The process and the least percolating-set size are defined on pages one and three. Direct product adjacency is defined in Section One on page two.",
+      "hypotheses": "Both factors are finite nonempty simple graphs. A common integer threshold of at least two is also used in evaluating their product.",
+      "reviewer": "site-review-_da89CfYz2nTvpAkeCf-23eptxVPcPSc6ArA4Qbf1dc",
+      "scope": "The target represents the independent Problem Four and includes bipartite and disconnected factors and graphs with low degree.",
+      "source_statement": "Section Six, Problem Four on page nineteen asks if the smaller of the two factor percolation numbers is at most the number of their direct product."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib and defines the update, percolation, least size and direct product locally.",
+    "domains": "Two positive vertex counts index all pairs of finite simple graphs. A natural-number threshold of at least two covers the admissible integer thresholds.",
+    "nonvacuity": "Each quantified vertex set is nonempty, including the product. The full vertex set always percolates, so the minimum has an eligible cardinality.",
+    "preparer": "site-publication-492aa09e8f2fb1fb17e5c5148936978e7bec19b2",
+    "reviewer": "site-review-_da89CfYz2nTvpAkeCf-23eptxVPcPSc6ArA4Qbf1dc",
+    "source_sha256": "22617f5a323202db8500d6dca3143eefb200a5baced245056e5f35f54c42dc1b",
+    "target_digest": "89a1a2d1342dfa258123762b0a30f5a13b3ab5da1bb2e7ba261595d71a3a8e35"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Boštjan Brešar",
+      "Jaka Hedžet",
+      "Rebekah Herrman"
+    ],
+    "locator": "Section Six, Problem Four, on page nineteen",
+    "path": "README.md",
+    "prior_credit": "Boštjan Brešar, Jaka Hedžet, and Rebekah Herrman posed the inequality as Problem Four in their March 2024 preprint.",
+    "revision": "492aa09e8f2fb1fb17e5c5148936978e7bec19b2",
+    "sha256": "22617f5a323202db8500d6dca3143eefb200a5baced245056e5f35f54c42dc1b"
+  },
+  "source_digest": "22617f5a323202db8500d6dca3143eefb200a5baced245056e5f35f54c42dc1b",
+  "sources": {
+    "README.md": {
+      "sha256": "22617f5a323202db8500d6dca3143eefb200a5baced245056e5f35f54c42dc1b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let percolationNumber {V : Type} [Fintype V] (G : SimpleGraph V) (r : ℕ) : ℕ :=\n    let step : Finset V → Finset V := fun infected =>\n      infected ∪ Finset.univ.filter\n        (fun v => r ≤ (infected.filter (fun w => G.Adj v w)).card)\n    sInf {k : ℕ | ∃ seeds : Finset V, seeds.Nonempty ∧ seeds.card = k ∧\n      ∃ t : ℕ, (step^[t]) seeds = Finset.univ}\n  exact (∀ (n m r : ℕ), 0 < n → 0 < m → 2 ≤ r →\n    ∀ (G : SimpleGraph (Fin n)) (H : SimpleGraph (Fin m)),\n      let directProduct : SimpleGraph (Fin n × Fin m) :=\n        { Adj := fun x y => G.Adj x.1 y.1 ∧ H.Adj x.2 y.2\n          symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n          loopless := ⟨fun _ h => G.irrefl h.1⟩ }\n      min (percolationNumber G r) (percolationNumber H r) ≤\n        percolationNumber directProduct r)\n",
+    "state": "preparing",
+    "target_digest": "89a1a2d1342dfa258123762b0a30f5a13b3ab5da1bb2e7ba261595d71a3a8e35"
+  },
+  "target_id": "proposition"
+}
