@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-064020-8004-DirectProductBootstrapPercolationLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a graph $X$, let $m(X,r)$ be the minimum size of a nonempty set of initially infected vertices that eventually infects all of $X$. In each round, infected vertices stay infected and every vertex with at least $r$ infected neighbors becomes infected.\n\nThe direct product $G\\times H$ has vertex set $V(G)\\times V(H)$. Two vertices $(g,h)$ and $(g',h')$ are adjacent exactly when $gg'\\in E(G)$ and $hh'\\in E(H)$.\n\nFor every pair of finite nonempty simple graphs $G,H$ and every integer $r\\ge 2$, is it true that\n$$\n\\min\\{m(G,r),m(H,r)\\}\\le m(G\\times H,r)?\n$$",
+          "title": "A lower bound for bootstrap percolation in direct products of graphs",
+          "value": "The question asks whether the smaller of the two factor percolation numbers always gives a lower bound for the percolation number of the direct product."
+        },
+        "zh": {
+          "statement": "对图 $X$，记 $m(X,r)$ 为最终能感染全图的非空初始感染顶点集的最小基数。每一轮中，已感染顶点保持感染状态，且每个至少有 $r$ 个已感染邻居的顶点都会被感染。\n\n直积 $G\\times H$ 的顶点集为 $V(G)\\times V(H)$。两个顶点 $(g,h)$ 和 $(g',h')$ 相邻，当且仅当 $gg'\\in E(G)$ 且 $hh'\\in E(H)$。\n\n对任意有限非空简单图 $G,H$ 和任意满足 $r\\ge 2$ 的整数 $r$，是否总有\n$$\n\\min\\{m(G,r),m(H,r)\\}\\le m(G\\times H,r)\\,?\n$$",
+          "title": "图的直积的自助渗流数下界",
+          "value": "本题询问两个因子的自助渗流数中的较小者是否总能作为其直积的自助渗流数的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Boštjan Brešar",
+          "Jaka Hedžet",
+          "Rebekah Herrman"
+        ],
+        "locator": "Section Six, Problem Four, on page nineteen",
+        "path": "README.md",
+        "prior_credit": "Boštjan Brešar, Jaka Hedžet, and Rebekah Herrman posed the inequality as Problem Four in their March 2024 preprint.",
+        "revision": "492aa09e8f2fb1fb17e5c5148936978e7bec19b2",
+        "sha256": "22617f5a323202db8500d6dca3143eefb200a5baced245056e5f35f54c42dc1b"
+      },
+      "state": "preparing",
+      "target_digest": "89a1a2d1342dfa258123762b0a30f5a13b3ab5da1bb2e7ba261595d71a3a8e35"
+    }
+  }
 }
